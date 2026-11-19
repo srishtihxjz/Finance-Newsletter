@@ -21,6 +21,7 @@ It serves finance leadership and the teams delivering and operating the underlyi
 | --- | --- |
 | User/editor | Provides facts, metrics, definitions, links and team credits; resolves ambiguity; reviews and approves a specific revision. |
 | Finance Newsletter Updates agent | Interviews in short batches, asks follow-up questions, drafts copy, uses runtime calculations, populates HTML and produces revision records. |
+| Newsletter Distribution agent | Converts an approved edition to table-based Outlook HTML, embeds local images, and sends only to confirmed recipients when explicitly requested. |
 | UI guide and logo assets | Define the reusable brand baseline, design choices and known limitations. |
 | HTML mockup | Supplies the browser design reference; contains examples, not authoritative monthly facts. |
 | Edition outputs | Preserve HTML drafts, structured source/derived data, open questions, review notes and approved copy. |
@@ -42,7 +43,7 @@ The [agent definition](.github/agents/finance-newsletter-updates.agent.md) is in
 
 The workspace includes a custom-agent definition, a reusable design guide, supplied logos, a browser mockup and conventions for generated editions. The agent can use the tools available in its session to ask questions, calculate values, write files and open previews. Model behavior and tool availability still require oversight.
 
-The workflow does not yet include a separate frontend form, deployed backend, enforced input schema, standalone renderer/calculation service, mailbox integration, distribution-list management or automatic sending. The structured draft record supports a future integration but is not itself a running service.
+The workflow does not yet include a separate frontend form, deployed backend, enforced input schema, standalone renderer/calculation service, distribution-list management or automatic sending. The distribution agent can use an available local Outlook integration when explicitly requested; its availability and recipient-side rendering still require validation. The structured draft record supports a future integration but is not itself a running service.
 
 ## Quality And Trust
 

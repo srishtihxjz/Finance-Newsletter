@@ -400,38 +400,9 @@
     .button-action-group { width: fit-content; max-width: 100%; }
     .action-button-shell { position: relative; z-index: 1; display: inline-flex; align-items: stretch; max-width: 100%; border: 1px solid #c9ab12; border-radius: 11px; background: linear-gradient(180deg, #f5df76 0%, #e4c63c 100%); box-shadow: 0 7px 16px rgba(91,75,0,.14); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
     .action-button-shell:hover { z-index: 2; transform: translateY(-2px); border-color: #a58d10; box-shadow: 0 11px 22px rgba(91,75,0,.2); }
-    .action-button { height: 44px; padding-right: 43px; border: 0; border-radius: 10px; background: transparent; box-shadow: none; transition: none; }
+    .action-button { height: 44px; padding-right: 16px; border: 0; border-radius: 10px; background: transparent; box-shadow: none; transition: none; }
     .action-button:hover { transform: none; border-color: transparent; box-shadow: none; }
     .action-button:focus-visible { position: relative; z-index: 1; outline: 3px solid var(--ink); outline-offset: 3px; }
-    .button-link-editor { position: absolute; top: 50%; right: 6px; z-index: 2; display: flex; align-items: center; margin: 0; color: #5d6268; font-size: 11px; opacity: 0; transform: translateY(-50%); transition: opacity .16s ease; }
-    .action-button-shell:hover .button-link-editor, .action-button-shell:focus-within .button-link-editor, .button-link-editor[open] { z-index: 4; opacity: 1; }
-    .button-link-editor summary { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 7px; color: #29250f; background: rgba(255,255,255,.55); cursor: pointer; list-style: none; }
-    .button-link-editor summary::-webkit-details-marker { display: none; }
-    .button-link-editor summary:hover { background: rgba(255,255,255,.35); }
-    .button-link-editor summary:focus-visible { outline: 2px solid #080808; outline-offset: 1px; }
-    .button-link-editor summary svg { width: 16px; height: 16px; display: block; }
-    .button-link-editor .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-    .button-link-editor-form { position: absolute; top: calc(100% + 9px); left: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; width: min(420px, calc(100vw - 56px)); margin: 0; padding: 12px; border: 1px solid #e1e6ec; border-radius: 10px; background: #fff; box-shadow: 0 8px 20px rgba(0, 0, 0, .12); }
-    .image-editor { position: absolute; right: 10px; bottom: 10px; z-index: 2; margin: 0; color: #5d6268; font-size: 11px; opacity: 0; transition: opacity .16s ease; }
-    .win-result:hover .image-editor, .win-result:focus-within .image-editor, .image-editor[open] { opacity: 1; }
-    .image-editor summary { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #dfe5ec; border-radius: 9px; color: #30343a; background: rgba(255,255,255,.94); box-shadow: 0 3px 10px rgba(0,0,0,.12); cursor: pointer; list-style: none; }
-    .image-editor summary::-webkit-details-marker { display: none; }
-    .image-editor summary:hover { border-color: #cbd5e0; background: #fbfcfd; }
-    .image-editor summary:focus-visible { outline: 2px solid #080808; outline-offset: 2px; }
-    .image-editor summary svg { width: 15px; height: 15px; }
-    .image-editor-panel { position: absolute; right: 0; bottom: calc(100% + 8px); display: grid; gap: 7px; width: min(360px, calc(100vw - 56px)); margin: 0; padding: 11px; border: 1px solid #e1e6ec; border-radius: 9px; background: #fff; box-shadow: 0 8px 20px rgba(0, 0, 0, .12); }
-    .image-editor-panel label { display: grid; gap: 6px; color: #30343a; font-size: 11px; font-weight: 700; }
-    .image-editor-panel input { max-width: 100%; font: 11px var(--font-body); }
-    .image-editor-status { margin: 0; color: #5d6268; font-size: 11px; line-height: 1.4; }
-    .image-editor-status:empty { display: none; }
-    @media (hover: none) { .button-link-editor, .image-editor { opacity: .8; } }
-    .button-link-editor-field { min-width: 0; display: grid; gap: 5px; font-size: 10px; font-weight: 750; }
-    .button-link-editor-input { width: 100%; min-width: 0; padding: 8px 9px; border: 1px solid #cfd5dc; border-radius: 7px; color: #080808; background: #fff; font: 12px var(--font-body); }
-    .button-link-editor-input[aria-invalid="true"] { border-color: #b43d35; }
-    .button-link-editor-input:focus-visible, .button-link-editor-save:focus-visible { outline: 2px solid #080808; outline-offset: 2px; }
-    .button-link-editor-save { min-height: 34px; padding: 0 12px; border: 1px solid #c9ab12; border-radius: 7px; color: #080808; background: #f2dc68; font: 750 10px var(--font-body); cursor: pointer; }
-    .button-link-editor-status { grid-column: 1 / -1; margin: 0; color: #5d6268; font-size: 11px; line-height: 1.4; }
-    .button-link-editor-status:empty { display: none; }
 
     .footer {
       min-height: 150px;
@@ -609,7 +580,7 @@
           <p class="collaborators" contenteditable="true" spellcheck="false">ATR leads · Finance Operations · Data &amp; Analytics · Finance Hub developers</p>
           <div class="button-action-group">
             <div class="action-button-shell">
-              <a class="action-button win-dashboard" href="#" title="Dashboard link not set yet">
+              <a class="action-button win-dashboard" href="https://app.powerbi.com/groups/me/apps/90229376-ea9c-4518-86a7-bb1d36528395/reports/8b546fd6-272d-44ab-8da3-6859ff47ce91/b2f98c42010718a15988?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&amp;experience=power-bi" title="Open the dashboard">
                 <span class="action-button-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none">
                     <rect x="3" y="4" width="18" height="16" rx="2" stroke="#090909" stroke-width="1.5"/>
@@ -618,36 +589,11 @@
                 </span>
                 <span class="action-button-label" contenteditable="true" spellcheck="false">CLICK HERE TO VIEW THE DASHBOARD</span>
               </a>
-              <details class="button-link-editor">
-                <summary aria-label="Edit dashboard button destination" title="Edit dashboard link">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.5 6.5 17.5 10.5M4 20l4.2-.9L19 8.3a2.1 2.1 0 0 0-3-3L5.2 16.1 4 20Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="visually-hidden">Edit dashboard link</span>
-                </summary>
-                <form class="button-link-editor-form" data-link-editor novalidate>
-                  <label class="button-link-editor-field" for="dashboard-button-url">Dashboard destination URL
-                    <input class="button-link-editor-input" id="dashboard-button-url" name="destination" type="url" placeholder="https://..." required>
-                  </label>
-                  <button class="button-link-editor-save" type="submit">Save link</button>
-                  <p class="button-link-editor-status" aria-live="polite"></p>
-                </form>
-              </details>
             </div>
           </div>
         </div>
         <div class="win-result">
           <img class="win-dashboard-preview" src="../ui-assets/control-atr-dashboard.png" alt="Finance Hub Control &amp; ATR dashboard overview with regional views and performance metrics">
-          <details class="image-editor">
-            <summary aria-label="Change dashboard image" title="Change image">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10" r="1.5" stroke="currentColor" stroke-width="1.5"/><path d="m5 17 5-4 3 2 3-3 3.5 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span class="visually-hidden">Change dashboard image</span>
-            </summary>
-            <div class="image-editor-panel">
-              <label for="dashboard-image-file">Choose an image
-                <input id="dashboard-image-file" type="file" accept="image/*">
-              </label>
-              <p class="image-editor-status" aria-live="polite"></p>
-            </div>
-          </details>
         </div>
       </div>
     </section>
@@ -745,7 +691,7 @@
       <div class="next-up-feedback">
         <div class="button-action-group">
           <div class="action-button-shell">
-            <a class="action-button" href="#" title="Feedback link not set yet">
+            <a class="action-button" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=GUvwznZ3lEq4mzdcd6j5Nvx6gvea8OFFgApo_3HZuHNURFExOVJDMTBNMEU3WlhPRkRQTVNTRVZWQy4u&amp;route=shorturl" title="Share feedback">
               <span class="action-button-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
                   <path d="M5.5 4.5h13A2.5 2.5 0 0 1 21 7v8a2.5 2.5 0 0 1-2.5 2.5h-8l-5 3v-3H5.5A2.5 2.5 0 0 1 3 15V7a2.5 2.5 0 0 1 2.5-2.5Z" stroke="#090909" stroke-width="1.5" stroke-linejoin="round"/>
@@ -756,19 +702,6 @@
               </span>
               <span class="action-button-label" contenteditable="true" spellcheck="false">Share Feedback</span>
             </a>
-            <details class="button-link-editor">
-              <summary aria-label="Edit feedback button destination" title="Edit feedback link">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.5 6.5 17.5 10.5M4 20l4.2-.9L19 8.3a2.1 2.1 0 0 0-3-3L5.2 16.1 4 20Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span class="visually-hidden">Edit feedback link</span>
-              </summary>
-              <form class="button-link-editor-form" data-link-editor novalidate>
-                <label class="button-link-editor-field" for="feedback-button-url">Feedback destination URL
-                  <input class="button-link-editor-input" id="feedback-button-url" name="destination" type="url" placeholder="https://..." required>
-                </label>
-                <button class="button-link-editor-save" type="submit">Save link</button>
-                <p class="button-link-editor-status" aria-live="polite"></p>
-              </form>
-            </details>
           </div>
         </div>
       </div>
@@ -795,88 +728,5 @@
       </div>
     </footer>
   </main>
-  <script>
-    document.querySelectorAll(".button-link-editor").forEach((editor) => {
-      editor.addEventListener("toggle", () => {
-        if (!editor.open) return;
-        const panel = editor.querySelector(".button-link-editor-form");
-        const editorBounds = editor.getBoundingClientRect();
-        const panelBounds = panel.getBoundingClientRect();
-        const left = Math.max(12, Math.min(editorBounds.left, window.innerWidth - panelBounds.width - 12));
-        const below = editorBounds.bottom + 9;
-        const top = below + panelBounds.height <= window.innerHeight - 12
-          ? below
-          : Math.max(12, editorBounds.top - panelBounds.height - 8);
-
-        panel.style.left = `${left - editorBounds.left}px`;
-        panel.style.top = `${top - editorBounds.top}px`;
-      });
-    });
-
-    document.querySelectorAll("[data-link-editor]").forEach((form) => {
-      const editor = form.closest(".button-link-editor");
-      const button = form.closest(".button-action-group").querySelector(".action-button");
-
-      button.addEventListener("click", (event) => {
-        if (event.target.closest('[contenteditable="true"]') || button.getAttribute("href") !== "#") return;
-        event.preventDefault();
-        editor.open = true;
-        form.elements.namedItem("destination").focus();
-      });
-
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const input = form.elements.namedItem("destination");
-        const status = form.querySelector(".button-link-editor-status");
-        let destination;
-        input.removeAttribute("aria-invalid");
-
-        try {
-          destination = new URL(input.value.trim());
-        } catch {
-          status.textContent = "Enter a valid full URL starting with https:// or http://.";
-          input.setAttribute("aria-invalid", "true");
-          return;
-        }
-
-        if (destination.protocol !== "https:" && destination.protocol !== "http:") {
-          status.textContent = "Use a link starting with https:// or http://.";
-          input.setAttribute("aria-invalid", "true");
-          return;
-        }
-
-        button.href = destination.href;
-        button.title = "Open the saved link";
-        input.removeAttribute("aria-invalid");
-        status.textContent = "Link saved for this preview. It will not persist after reloading the page.";
-      });
-
-      form.elements.namedItem("destination").addEventListener("input", (event) => {
-        event.currentTarget.removeAttribute("aria-invalid");
-        form.querySelector(".button-link-editor-status").textContent = "";
-      });
-    });
-
-    const imageInput = document.querySelector("#dashboard-image-file");
-    const dashboardImage = document.querySelector(".win-dashboard-preview");
-    const imageStatus = document.querySelector(".image-editor-status");
-    let previewImageUrl = null;
-
-    imageInput.addEventListener("change", () => {
-      const file = imageInput.files[0];
-      if (!file) return;
-      if (file.type && !file.type.startsWith("image/")) {
-        imageStatus.textContent = "Choose a valid image file.";
-        imageInput.value = "";
-        return;
-      }
-
-      if (previewImageUrl) URL.revokeObjectURL(previewImageUrl);
-      previewImageUrl = URL.createObjectURL(file);
-      dashboardImage.src = previewImageUrl;
-      dashboardImage.alt = `User-selected dashboard image: ${file.name}`;
-      imageStatus.textContent = `Previewing ${file.name}. This change will not persist after reloading the page.`;
-    });
-  </script>
 </body>
 </html>
