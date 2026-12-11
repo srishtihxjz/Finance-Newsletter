@@ -34,6 +34,9 @@ Do not treat examples or template text as current facts. Never invent achievemen
 - Replace the hero/dashboard image only with the supplied image URL or file. If supplied as a local file, bundle it with the edition and embed it as a CID inline image for email. Do not use workspace-relative paths in a delivered email. Do not claim a remote image will display if it requires inaccessible authentication.
 - The browser mockup is not an Outlook-ready email. Prepare an email-specific HTML version with nested presentation tables, explicit widths, inline styles, and embedded local images as CID attachments. Do not rely on CSS Grid/Flexbox, scripts, forms, hover, local paths, or `contenteditable` in the email body. Keep the look close to the source rather than redesigning it.
 - Preserve the original language and factual meaning. Do not convert the email body to Markdown or add editorial notes inside it.
+- Write concise, natural newsletter copy for readers; keep source names, slide numbers, Form/workbook references, citations and editorial notes out of the newsletter body. Keep provenance and caveats in internal review records.
+- Preserve the Share Feedback CTA as a visible, clickable button with its confirmed URL in both the browser edition and email-safe HTML. Do not replace it with an inline text link or remove it without explicit approval.
+- Keep text readable across light/dark display modes. Use explicit foreground/background colors and color-scheme metadata; test the actual Outlook preview in both modes. Report any client-specific behavior that could not be verified.
 
 ## Review and delivery
 

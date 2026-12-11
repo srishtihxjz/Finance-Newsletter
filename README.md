@@ -4,7 +4,7 @@ A dedicated VS Code workspace for producing the monthly Finance Hub newsletter w
 
 The audience includes finance executives, global and zonal directors, tower leads, their organizations, developers and operations leads. The newsletter emphasizes business impact, collaboration, releases, future priorities and adoption metrics.
 
-**Current scope:** conversational content collection, authoring and browser preview, not a deployed backend, frontend application or unattended email sender. The intake agent can use separately available authorized email tools after message approval, or prepare an email draft when tools are absent. Actual Outlook rendering remains unverified. Read [ABOUT.md](ABOUT.md) for the purpose, responsibilities and delivery boundary.
+**Current scope:** a live Microsoft Forms PowerPoint submission form, its intake blueprint, conversational authoring and browser preview. This repository does not connect to the Form's Excel response workbook, or provide an email/SharePoint integration, upload trigger, scheduled prompts or unattended sender. PPT request emails can be sent manually from Srishti's authenticated Outlook session. Actual Outlook rendering remains unverified. Read [ABOUT.md](ABOUT.md) for the purpose, responsibilities and delivery boundary.
 
 ## Workspace Structure
 
@@ -15,11 +15,12 @@ Finance Newsletter/
 	ABOUT.md
 	.github/
 		agents/
-			newsletter-intake.agent.md
+			newsletter-content-only.agent.md
 			finance-newsletter-updates.agent.md
+			newsletter-distribution.agent.md
 	agents/
-		newsletter-intake.agent.md
 		templates/
+			microsoft-forms-intake.md
 			intake-request-v3.html
 	ui-assets/
 		UI.md
@@ -34,24 +35,32 @@ Finance Newsletter/
 	outputs/
 		README.md
 		YYYY-MM/                         (created during use)
+			intake/
+				collection-v01.md
+				handover-v01.md
 			newsletter-draft-v01.html
 			newsletter-draft-v01.json
+			preview-email-v01.html
+			validation-v01.md
 			review-v01.md
 			assets/                       (edition dashboard images)
 			newsletter-final.html          (only after approval)
 			newsletter-final.json
+			distribution-log-v01.md       (only after confirmed send)
 ```
 
 | Area | Responsibility | Editing Rule |
 | --- | --- | --- |
 | [Agent](.github/agents/finance-newsletter-updates.agent.md) | Intake, clarifications, calculations, revisions and approval rules | Keep here for native VS Code discovery; do not duplicate it in another agents folder. |
-| [Intake workflow](agents/newsletter-intake.agent.md) | V3 Outlook-native reply-in-place table requests, scoped thread collection and complete Markdown handover | Its small [VS Code entry](.github/agents/newsletter-intake.agent.md) loads this single workflow; do not duplicate the instructions. |
-| [V3 intake email template](agents/templates/intake-request-v3.html) | Production Outlook-native 2-column fillable table HTML email template | Replace all `{{...}}` placeholders per edition; do not put edition facts into the reusable template. |
+| [Content-only agent](.github/agents/newsletter-content-only.agent.md) | Add or revise copy in existing newsletter sections | Do not change layout, styling, assets or controls without explicit approval of the specific UI change. |
+| [Distribution agent](.github/agents/newsletter-distribution.agent.md) | Email-safe preview and final distribution packaging | Preview and final distribution have separate approvals and recipients. |
+| [Forms intake blueprint](agents/templates/microsoft-forms-intake.md) | Required form fields, organization-only response settings, Excel handling and intake email copy | Create and configure the live Form in the approved Microsoft 365 tenant; this file is not a live form or integration. |
+| [Legacy reply-in-place template](agents/templates/intake-request-v3.html) | Earlier Outlook-native fillable email table | Retained for reference; the Forms blueprint is the requested intake path. |
 | [UI assets and guide](ui-assets/UI.md) | Reusable brand rules, colors, typography, logos and known design limitations | Change branding deliberately, not as part of routine monthly generation. |
 | [Visual mockup](mockups/newsletter.html) | The authoritative newsletter design and preview controls, with illustrative content | Preserve while drafting; do not treat sample figures or the sample dashboard image as facts. |
 | [Outputs](outputs/README.md) | Edition-specific drafts, saved data, review records and approved copies | Separate by month, retain revisions, never silently overwrite an approved edition. |
 
-Native agent entries live inside `.github/agents/`, the standard VS Code discovery location. The root `agents/` folder holds the intake workflow loaded by its native entry. The original newsletter preview outside this workspace is not an output managed by this workflow.
+The newsletter authoring agent lives inside `.github/agents/`, the standard VS Code discovery location. The original newsletter preview outside this workspace is not an output managed by this workflow.
 
 ## Requirements And Quick Start
 
@@ -59,49 +68,43 @@ You need VS Code with Copilot Chat/custom-agent support, an available model, per
 
 1. Open [Finance Newsletter.code-workspace](Finance%20Newsletter.code-workspace) as a workspace in VS Code, not just as a text file. This makes this folder the workspace root.
 2. Open Copilot Chat and select **Finance Newsletter Updates** from the agent selector.
-3. Say: **Start my Finance Hub newsletter for November 2026. Ask me for the information you need.**
+3. Say: **Start my Finance Hub newsletter for [Month Year]. Ask me for the information you need.**
 4. Answer short question batches with rough notes, bullets or pasted tables. The agent reuses known answers and asks relevant follow-ups.
 5. Open the generated draft, review the wording, KPI cards, team credits, image and links, then request edits.
 6. Approve a named revision explicitly when ready, for example: **Approve newsletter-draft-v03 as final for November 2026.**
 
 If the agent is not listed, verify that this dedicated folder is the open workspace root and reload the VS Code window. Agent availability depends on your installed Copilot version and workspace policies.
 
-## Collecting Content By Email (Production V3 Flow)
+For content edits to an existing edition without layout or styling changes, select **Newsletter Content Only**. Any UI change requires your explicit approval of the specific proposed change before implementation.
 
-The workspace uses a two-agent intake-to-output architecture built around the **V3 Outlook-native Reply-in-Place Fillable Table** ([intake-request-v3.html](agents/templates/intake-request-v3.html)):
+## Collecting Content With Microsoft Forms
 
-```text
-newsletter-intake (Stage 1: Collection)
-  1. Render V3 table from agents/templates/intake-request-v3.html -> outputs/YYYY-MM/intake/request-vNN.md + .html
-  2. Explicit send approval -> send HTML via authorized Outlook MCP (or save draft) -> collection-vNN.md (awaiting-replies)
-  3. On user resume -> read confirmed thread -> parse V3 table cells & save image attachments -> collection-vNN.md
-  4. Completeness gate passes -> outputs/YYYY-MM/intake/handover-vNN.md (ready-for-drafting)
-        │
-        ▼
-Finance Newsletter Updates (Stage 2: Authoring & Output)
-  5. Validate handover -> copy dashboard image to outputs/YYYY-MM/assets/ -> calculate adoption metrics
-  6. Generate newsletter-draft-vNN.html + .json + review-vNN.md -> iterate -> explicit approval -> newsletter-final.html + .json
-```
+The [Forms intake blueprint](agents/templates/microsoft-forms-intake.md) records the current request-email copy and response-handling process. The live **Finance Hub Newsletter PowerPoint Submission** Form is [available here](https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=GUvwznZ3lEq4mzdcd6j5Nvx6gvea8OFFgApo_3HZuHNUMkZGU0JXNzJKQjVXRzUxNEVKMElIVFc4Sy4u&origin=Invitation&channel=0). It requires the edition month/year and one PowerPoint upload, with optional dashboard/feedback links and context. This repository does not read responses or connect to its Excel workbook; the Form owner remains responsible for tenant settings and approved workbook storage.
 
-1. Select **newsletter-intake** and say: **Start content collection for December 2026. Ask me for the recipients and response deadline.**
-2. Provide recipient addresses, edition and deadline/timezone (or explicitly no fixed deadline). The agent renders the V3 reply-in-place table from [intake-request-v3.html](agents/templates/intake-request-v3.html) and presents the exact request, sender and recipients for approval before sending.
-3. With an authorized email tool (such as the local `outlook-com` MCP server), the agent sends the HTML table email and records the submission receipt. Without one it saves the prepared draft marked **not sent** for you to send. Recipients simply click **Reply**, type into the highlighted **Your Input** column, attach their dashboard image, and click **Send**.
-4. Invoke **newsletter-intake** again to collect replies from the confirmed request thread (or supply pasted replies and local files if thread/attachment tools are unavailable). The agent parses the filled V3 table cells, deduplicates quoted rows, and saves attachments under `outputs/YYYY-MM/intake/assets/`. There is no background polling or automatic reminder.
-5. Resolve all required gaps and conflicts. The agent creates `outputs/YYYY-MM/intake/handover-vNN.md` only when all newsletter requirements are complete, including the relevant dashboard image and comparable adoption totals.
-6. Select **Finance Newsletter Updates** and say: **Create a newsletter draft from this handover**, supplying `handover-vNN.md`. It validates the inputs, copies the confirmed dashboard image into `outputs/YYYY-MM/assets/`, and calculates adoption changes before creating the versioned HTML/JSON/review draft; handover readiness is not final approval.
+1. Create the Form from the blueprint and provide its share URL. Require the newsletter PowerPoint upload and dashboard image; confirm the Excel response workbook's owner, location and authorized editors.
+2. For the next month's edition, prepare the content request on the 25th of the current month. Check for a complete submission on the 28th and prepare the reminder only if the Form and required files are still missing. Move either date falling on a weekend to the next weekday (Monday-Friday); no holiday calendar is applied. See the [intake blueprint](agents/templates/microsoft-forms-intake.md) for the email copy.
+3. For PPT collection, use the request/reminder copy in the [Forms intake blueprint](agents/templates/microsoft-forms-intake.md). Send from Outlook signed in as **Srishti.Gupta@AB-inbev.com**, with **Srishti.Gupta@AB-inbev.com**, **Kumar.Aayush@AB-InBev.com**, **BickyPrasad.Nonia@AB-InBev.com** and **nitesh.sharma@ab-inbev.com** as individual To recipients. Keep the Form link in the body and do not attach the deck or newsletter. Confirm the exact recipients and message before sending; verify Sent Items before reporting success. If Outlook is not authenticated as Srishti, do not use another sender and mark the copy **not sent**. These addresses are not a provisioned Microsoft 365 distribution group.
+4. Responses remain in the Form-linked Excel workbook. There is no background polling or upload trigger: notify the workflow and provide an authorized workbook export, submitted response data and deck when uploaded. Start reviewing immediately and prepare/share the first preview as soon as it can be rendered, even if some required content is still flagged as missing; do not wait for the 28th. Keep the central workbook in Microsoft 365; do not copy all responses into this repository.
+5. Validate required fields, URL syntax, image availability, source definitions, dates and conflicts. Record missing fields and warnings. Create a handover only when the required content is complete; preserve the respondent/source reference without adding unrelated email or personal data.
+6. Select **Finance Newsletter Updates** and provide the completed handover or approved response export. It creates a versioned HTML draft, structured data, validation report and preview-email draft. Missing inputs block final approval and are listed in the report.
+7. Target final distribution for the first Monday-Friday weekday of the edition month, after explicit approval of the final edition and confirmed recipients. If inputs or approval are late, hold distribution until resolved. Wait for Srishti's explicit approval response to the preview before final distribution; if no authorized thread-reading tool is available, the user must provide that response. Apply requested edits as a new revision and resend only after approval.
+8. Record the date, month, submitter, recipients, dashboard URL and adoption metrics only after a send is confirmed.
 
-Requests, collection records and handovers are versioned separately under the edition's `intake/` folder. See the [intake workflow](agents/newsletter-intake.agent.md) for its completeness gate and handover format. Recipients are supplied at runtime, not hard-coded.
+This is a documented manual cadence, not an active Forms, Excel, SharePoint integration, upload trigger or unattended sender. No recurring Outlook emails are currently scheduled. If the tenant Form or Srishti's authenticated Outlook session is unavailable, prepare the required artifacts and clearly mark them not created/not sent.
 
 ## Monthly Intake
 
 | Topic | What To Provide | What The Agent Clarifies Or Produces |
 | --- | --- | --- |
 | Month and year | Edition month/year; current adoption period and Go Live baseline dates | Resolves relative dates and distinguishes the edition date from metric periods. |
-| Biggest win | What changed, verified impact, teams, dashboard URL and a relevant dashboard image | Leads with the outcome, credits collaborators, and asks about ambiguous or unsupported claims. |
+| Biggest win | Title, description, verified business impact, team involved | Leads with the outcome, credits collaborators, and asks about ambiguous or unsupported claims. |
+| Dashboard Spotlight | Dashboard name, description, HTTP(S) URL and image | Checks required fields, URL syntax, image file existence/loading and alt text. Link reachability still depends on recipient permissions. |
+| Progress Across Finance | Multiple achievements and business impact | Keeps a submitted record; the current mockup has no separate section, so placement or omission requires editor direction. |
 | What went live | Actual releases, dates/status, benefit and optional destination | Separates completed releases from planned work; avoids repeating the same copy across sections. |
 | Upcoming | Near-term releases, expected timing, dependencies and owner if relevant | Uses planned/expected wording rather than inventing commitments. |
-| Adoption | Current and comparable Go Live baseline totals for users, report views and page views | Calculates changes and populates the three KPI cards. |
+| Adoption | Total users, active users, views, usage growth %, optional KPI, definitions, source and periods | Reconciles definitions; recalculates any displayed comparisons from confirmed comparable totals. |
 | Looking Ahead | One or two largest future initiatives, intended outcome, timing, teams/owner and reader action | Distinguishes strategic priorities from routine Upcoming updates. |
+| Additional media | Images, banners and supporting visuals | Verifies supplied assets and their intended placement; does not introduce new styling. |
 | Feedback | Feedback destination and desired wording | Uses the mockup's feedback section and button. |
 
 If the biggest win has a quantified impact, provide the metric, unit and period. The agent must not average percentages or aggregate stream values without a confirmed rule. The current mockup does not require a separate featured-KPI panel.
